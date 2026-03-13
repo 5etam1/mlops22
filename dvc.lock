@@ -1,0 +1,64 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+    - path: preprocess.py
+      hash: md5
+      md5: 8e64b83b5e0d4dc5c7bebd780b95f1f2
+      size: 799
+    outs:
+    - path: data/X_test.csv
+      hash: md5
+      md5: ed323d89ef2048306b6b3d80027c1d45
+      size: 24527
+    - path: data/X_train.csv
+      hash: md5
+      md5: e54fe61fd3b9eac7ef3fc1e5ce6029fc
+      size: 96769
+    - path: data/y_test.csv
+      hash: md5
+      md5: 29e985ce9692e6a217f9b640e0ce4d6a
+      size: 350
+    - path: data/y_train.csv
+      hash: md5
+      md5: efbafd8870ce4c91f75d23f28387ce63
+      size: 1373
+  train:
+    cmd: python train.py
+    deps:
+    - path: data/X_test.csv
+      hash: md5
+      md5: ed323d89ef2048306b6b3d80027c1d45
+      size: 24527
+    - path: data/X_train.csv
+      hash: md5
+      md5: e54fe61fd3b9eac7ef3fc1e5ce6029fc
+      size: 96769
+    - path: data/y_test.csv
+      hash: md5
+      md5: 29e985ce9692e6a217f9b640e0ce4d6a
+      size: 350
+    - path: data/y_train.csv
+      hash: md5
+      md5: efbafd8870ce4c91f75d23f28387ce63
+      size: 1373
+    - path: train.py
+      hash: md5
+      md5: 7132d8118331754d1d078a202c959046
+      size: 1842
+  tune:
+    cmd: python tune.py
+    deps:
+    - path: data/X_train.csv
+      hash: md5
+      md5: e54fe61fd3b9eac7ef3fc1e5ce6029fc
+      size: 96769
+    - path: data/y_train.csv
+      hash: md5
+      md5: efbafd8870ce4c91f75d23f28387ce63
+      size: 1373
+    - path: tune.py
+      hash: md5
+      md5: 69874741321fae37bdcec6570705c49c
+      size: 1166
